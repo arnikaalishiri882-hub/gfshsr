@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>آزمایشگاه مجموعه‌ها | MathLab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light">
+  <header class="top">
+    <h1>آزمایشگاه مجموعه‌ها</h1>
+    <div class="controls">
+      <label for="themeSelector" class="sr">تم</label>
+      <select id="themeSelector" onchange="changeTheme()" aria-label="انتخاب تم">
+        <option value="light">☀️ روشن</option>
+        <option value="dark">🌙 تیره</option>
+        <option value="special">🌟 ویژه</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="step" class="card">
+      <p>برای شروع: «وارد کردن مجموعه‌ها» را بزنید، تعداد را وارد کنید و برای هر مجموعه نوع و محتوا را ثبت کنید.</p>
+      <div class="action-row">
+        <button onclick="startCount()">📊 وارد کردن مجموعه‌ها</button>
+        <button onclick="showOperations()">⚙️ عملیات</button>
+      </div>
+    </section>
+
+    <section id="vennContainer" class="card hidden" aria-hidden="true">
+      <svg id="venn" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid meet"></svg>
+    </section>
+
+    <section id="result" class="card" aria-live="polite"></section>
+  </main>
+
+  <!-- صفحه‌کلید ریاضی -->
+  <div id="keyboard" class="keyboard" aria-hidden="true">
+    <div class="kbd-row">
+      <button data-ch="{" class="kbd">{"</button>
+      <button data-ch="}" class="kbd">}</button>
+      <button data-ch="," class="kbd">،</button>
+      <button data-ch="∅" class="kbd">∅</button>
+      <button data-ch="∪" class="kbd">∪</button>
+      <button data-ch="∩" class="kbd">∩</button>
+    </div>
+    <div class="kbd-row">
+      <button data-ch="⊂" class="kbd">⊂</button>
+      <button data-ch="∈" class="kbd">∈</button>
+      <button data-ch="√" class="kbd">√</button>
+      <button data-ch="/" class="kbd">/</button>
+      <button data-ch="<" class="kbd">&lt;</button>
+      <button data-ch=">" class="kbd">&gt;</button>
+    </div>
+    <div class="kbd-row">
+      <!-- digits -->
+      <button data-ch="0" class="kbd">0</button><button data-ch="1" class="kbd">1</button>
+      <button data-ch="2" class="kbd">2</button><button data-ch="3" class="kbd">3</button>
+      <button data-ch="4" class="kbd">4</button><button data-ch="5" class="kbd">5</button>
+      <button data-ch="6" class="kbd">6</button><button data-ch="7" class="kbd">7</button>
+      <button data-ch="8" class="kbd">8</button><button data-ch="9" class="kbd">9</button>
+    </div>
+    <div class="kbd-row">
+      <button id="kbd-space" class="kbd">فاصله</button>
+      <button id="kbd-back" class="kbd">حذف</button>
+      <button id="kbd-close" class="kbd">بستن</button>
+    </div>
+  </div>
+
+  <button id="keyboardBtn" class="floating" aria-label="نمایش کیبورد">⌨️</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
